@@ -2,37 +2,25 @@
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
-// Membuka dan menutup menu navigasi
+// Mobile navigation
 menuToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("active");
+    const isOpen = navLinks.classList.toggle("active");
 
-    if (navLinks.classList.contains("active")) {
-        menuToggle.textContent = "✕";
-        menuToggle.setAttribute("aria-label", "Tutup menu");
-    } else {
-        menuToggle.textContent = "☰";
-        menuToggle.setAttribute("aria-label", "Buka menu");
-    }
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Tutup menu" : "Buka menu"
+    );
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
 });
 
-// Menutup menu setelah link diklik
-document.querySelectorAll(".nav-links a").forEach((link) => {
+// Close menu after clicking navigation
+navLinks.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
         navLinks.classList.remove("active");
-        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
         menuToggle.setAttribute("aria-label", "Buka menu");
+        menuToggle.textContent = "☰";
     });
-});
-// Animasi saat elemen muncul di layar
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-        }
-    });
-});
-
-document.querySelectorAll(".section, .project-card, .skill-card").forEach((element) => {
-    element.classList.add("hidden");
-    observer.observe(element);
 });
